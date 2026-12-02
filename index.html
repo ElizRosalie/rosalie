@@ -210,12 +210,63 @@
       color: var(--accent);
     }
 
+    /* ── STARRING ── */
+    .starring {
+      grid-column: 1 / -1;
+      margin-top: -2rem;
+      text-align: center;
+    }
+
+    /* Credits: director on its own line, then three across */
+    .credits-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .credits-row .credits-block { grid-column: span 4; }
+    .credits-row .credits-block:first-child { grid-column: 1 / -1; }
+
+    /* Tighter spacing between stacked names */
+    .credits-block.tight p {
+      margin-bottom: 0;
+      line-height: 1.45;
+    }
+
+    .starring h3 {
+      font-family: 'Didact Gothic', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .star-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-weight: 300;
+      line-height: 1.35;
+      color: var(--dark);
+    }
+
+    .star-name span {
+      font-style: italic;
+      font-size: 0.7em;
+      color: var(--muted);
+      margin: 0 0.25em;
+    }
+
     .credits-block h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.1rem;
       font-weight: 400;
       margin-bottom: 0.6rem;
       letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     .credits-block p {
@@ -368,6 +419,9 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 640px) {
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .credits-row { grid-template-columns: 1fr 1fr; }
+      .credits-row .credits-block { grid-column: auto; }
+      .credits-block h3 { white-space: normal; }
       .gallery-grid { grid-template-columns: 1fr; }
       .gallery-item.featured { grid-column: span 1; }
       .contact-inner { flex-direction: column; align-items: flex-start; }
@@ -405,10 +459,16 @@
         hiding in plain sight, she taps in to her own inner predator
         and exacts a violent <em>and triumphant</em> revenge.
       </p>
-      <div class="reveal" style="grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+      <div class="starring reveal">
+        <h3>Starring</h3>
+        <p class="star-name">Victoria Joliddie <span>as Rosalie</span></p>
+        <p class="star-name"><span>and</span> Jennifer Mudge</p>
+        <p class="star-name"><span>with</span> Ken Marks</p>
+      </div>
+      <div class="credits-row reveal">
         <div class="credits-block">
           <h3>Written &amp; Directed by</h3>
-          <p>Sally Wheeler Maier </p>
+          <p>Sally Wheeler Maier</p>
         </div>
         <div class="credits-block">
           <h3>Produced by</h3>
@@ -418,15 +478,20 @@
           <h3>Executive Producer</h3>
           <p>Marshall Curry</p>
         </div>
+        <div class="credits-block tight">
+          <h3>Producers</h3>
+          <p>Sally Wheeler Maier</p>
+          <p>Kara Grace Miller</p>
+        </div>
         <div class="credits-block">
           <h3>Cinematographer</h3>
           <p>Axel Baumann</p>
         </div>
-         <div class="credits-block">
+        <div class="credits-block">
           <h3>Editor</h3>
           <p>Maura Corey</p>
         </div>
-          <div class="credits-block">
+        <div class="credits-block">
           <h3>Composer</h3>
           <p>Dash Hammerstein</p>
         </div>
